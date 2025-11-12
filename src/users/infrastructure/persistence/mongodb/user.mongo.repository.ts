@@ -18,7 +18,7 @@ export class UserMongoRepository implements UserRepository {
 	async save(user: User): Promise<void> {
 		await this.db
 			.collection(this.collectionName())
-			.updateOne({ id: user.id.getValue() }, { $set: { ...user.toPrimitives() } }, { upsert: true });
+			.updateOne({ id: user.getId() }, { $set: { ...user.toPrimitives() } }, { upsert: true });
 	}
 
 	async find(id: UserId): Promise<Nullable<User>> {

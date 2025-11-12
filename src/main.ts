@@ -28,7 +28,7 @@ async function bootstrap(): Promise<void> {
 	const document = SwaggerModule.createDocument(app, config);
 	SwaggerModule.setup('documentation', app, document);
 
-	const PORT = process.env.PORT;
+	const PORT = process.env.PORT || 3000;
 	await app.listen(PORT);
 	Logger.log(`Running in port ${PORT}`);
 }
