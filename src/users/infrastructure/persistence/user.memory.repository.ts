@@ -16,7 +16,7 @@ export class UserMemoryRepository implements UserRepository {
 	}
 
 	async find(id: UserId): Promise<Nullable<User>> {
-		return this.users.find((user: User) => id.getValue() === user.id.getValue());
+		return this.users.find((user: User) => id.getValue() === user.getId());
 	}
 
 	async findAll(): Promise<Nullable<User[]>> {
@@ -24,6 +24,6 @@ export class UserMemoryRepository implements UserRepository {
 	}
 
 	async findByUsername(username: UserUsername): Promise<Nullable<User>> {
-		return this.users.find((user: User) => user.username.getValue() === username.getValue());
+		return this.users.find((user: User) => user.getUsername() === username.getValue());
 	}
 }
