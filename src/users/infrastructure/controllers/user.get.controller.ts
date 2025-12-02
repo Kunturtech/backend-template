@@ -2,6 +2,7 @@ import { Controller, HttpCode, UseGuards, Get, Req, Param, ParseUUIDPipe } from 
 import { UserFinderService } from '../../application/find/user.finder.service';
 import { JwtAuthGuard } from '../../../auth/infrastructure/guards/jwt-auth.guard';
 import { ControllerResponse } from '../../../shared/infrastructure/filters/response.decorator';
+import { User } from 'src/users/domain/user';
 
 export interface RequestWithUser extends Request {
 	user: { id: string; username: string };
@@ -22,8 +23,12 @@ export class UserGetController {
 	@HttpCode(200)
 	@ControllerResponse()
 	async getUser(@Param('id', ParseUUIDPipe) id: string): Promise<object> {
-		const UserFound: { id: string; email: string; username: string } = (await this.userFinder.execute(id)).toReponse();
+		const UserFound : User = (await this.userFinder.execute(id));
 
-		return UserFound;
+		return {
+			id: UserFound.getId(),
+			email: UserFound.getEmail(),
+			username: UserFound.getUsername(),
+		};
 	}
 }

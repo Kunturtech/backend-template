@@ -4,43 +4,39 @@ import { UserEmail } from './user.email';
 import { UserUsername } from './user.username';
 import { UserPassword } from './user.password';
 import { UserCreatedDomainEvent } from './domainEvents/user.created.domain.event';
-
-export interface UserProps {
-	id: UserId;
-	email: UserEmail;
-	username: UserUsername;
-	password: UserPassword;
-}
+import { DateValueObject } from 'src/shared/domain/value_object/date.value.object';
+import { StringValueObject } from 'src/shared/domain/value_object/string.value.object';
 
 export interface UserPrimitiveProps {
 	id: string;
 	email: string;
 	username: string;
 	password?: string;
-}
-
-export interface UserResponseProps {
-	id: string;
-	email: string;
-	username: string;
+	createdAt?: Date;
 }
 
 export class User extends AggregateRoot {
 	private readonly id: UserId;
 	private readonly email: UserEmail;
-	private readonly username: UserUsername;
 	private readonly password: UserPassword;
+	private readonly username: StringValueObject;
+	readonly createdAt: DateValueObject;
 
-	private constructor(props: UserProps) {
+	constructor(props: UserPrimitiveProps) { 
 		super();
-		this.id = props.id;
-		this.email = props.email;
-		this.username = props.username;
-		this.password = props.password;
+		this.id = UserId.create(props.id);
+		this.email = UserEmail.create(props.email);
+		this.password = UserPassword.fromHashed(props.password);
+		this.username = StringValueObject.create(props.username);
+		this.createdAt = DateValueObject.create(props.createdAt);
 	}
 
-	public static create(props: UserProps): User {
-		const user = new User(props);
+	public static create(props: UserPrimitiveProps): User {
+		const user = new User({
+			...props,
+			createdAt: new Date()
+		});
+
 		user.addDomainEvent(
 			new UserCreatedDomainEvent({
 				id: user.id.getValue(),
@@ -51,15 +47,6 @@ export class User extends AggregateRoot {
 		);
 
 		return user;
-	}
-
-	public static fromPrimitives(props: UserPrimitiveProps): User {
-		const id = UserId.create(props.id);
-		const email = UserEmail.create(props.email);
-		const username = UserUsername.create(props.username);
-		const password = UserPassword.fromHashed(props.password);
-
-		return User.create({ id, email, username, password });
 	}
 
 	public getId(): string {
@@ -88,14 +75,6 @@ export class User extends AggregateRoot {
 			email: this.email.getValue(),
 			username: this.username.getValue(),
 			password: this.password.getValue(),
-		};
-	}
-
-	public toReponse(): UserResponseProps {
-		return {
-			id: this.id.getValue(),
-			email: this.email.getValue(),
-			username: this.username.getValue(),
 		};
 	}
 }

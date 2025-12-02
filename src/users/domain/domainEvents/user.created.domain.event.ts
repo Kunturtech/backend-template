@@ -21,18 +21,4 @@ export class UserCreatedDomainEvent extends DomainEvent {
 			},
 		};
 	}
-
-	public static fromPrimitives(
-		aggregateId: string,
-		payload: UserPrimitiveProps,
-		eventId: string,
-		occurredOn: string,
-	): DomainEvent {
-		return new UserCreatedDomainEvent({
-			id: aggregateId,
-			user: User.fromPrimitives(payload),
-			eventId,
-			occurredOn,
-		});
-	}
 }

@@ -28,13 +28,13 @@ export class UserMongoRepository implements UserRepository {
 
 		if (!user) return null;
 
-		return User.fromPrimitives({ ...user });
+		return new User({ ...user });
 	}
 
 	async findAll(): Promise<Nullable<User[]>> {
 		const users = (await this.db.collection(this.collectionName()).find({}).toArray()) as UserMongo[];
 
-		return users.map((user: UserMongo) => User.fromPrimitives({ ...user }));
+		return users.map((user: UserMongo) => new User({ ...user }));
 	}
 
 	async findByUsername(username: UserUsername): Promise<Nullable<User>> {
@@ -44,6 +44,6 @@ export class UserMongoRepository implements UserRepository {
 
 		if (!user) return null;
 
-		return User.fromPrimitives({ ...user });
+		return new User({ ...user });
 	}
 }

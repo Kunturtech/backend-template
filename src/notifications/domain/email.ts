@@ -1,4 +1,3 @@
-import { UniqueValueObject } from '../../shared/domain/value_object/unique.value.object';
 import { EmailAddress } from './email.address';
 import { EmailId } from './email.id';
 
@@ -18,7 +17,7 @@ export class Email {
 	readonly body: string;
 
 	constructor(props: EmailProps) {
-		this.id = props.id || new EmailId(new UniqueValueObject().getValue());
+		this.id = props.id || EmailId.create();
 		this.from = props.from;
 		this.to = props.to;
 		this.subject = props.subject;
