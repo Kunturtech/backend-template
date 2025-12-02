@@ -11,7 +11,7 @@ export abstract class DomainEvent {
 	constructor(kind: string, aggregateId: string, eventId?: string, occurredOn?: string) {
 		this.kind = kind;
 		this.aggregateId = aggregateId;
-		this.eventId = eventId ? eventId : new UniqueValueObject().getValue();
+		this.eventId = eventId ? eventId : UniqueValueObject.create().getValue();
 		this.occurredOn = occurredOn ? occurredOn : new Date().toString();
 	}
 }
